@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyBuildNest — Know the Cost Before You Build</title>
+<meta name="description" content="106 free US home improvement cost calculators, 78 guides and 45 service pages. Know the cost before you build.">
+<meta property="og:title" content="MyBuildNest — Know the Cost Before You Build">
+<meta property="og:description" content="Free home improvement cost calculators, guides and local pros for US homeowners.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Are the calculators on MyBuildNest free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every calculator on MyBuildNest is free to use, with no signup needed. Enter your project details and see a cost range right away."}},
+{"@type":"Question","name":"How accurate are the cost estimates?","acceptedAnswer":{"@type":"Answer","text":"Estimates use typical US planning rates and show a low, average and high range. They are a starting point for budgeting, not a quote. Always confirm with local contractors before you commit."}},
+{"@type":"Question","name":"Do prices change by state or city?","acceptedAnswer":{"@type":"Answer","text":"Yes. Labor and material costs vary by region, so the same project can cost more in a large metro area than in a smaller town. Use the state selector to find local services and compare quotes."}},
+{"@type":"Question","name":"How often are the guides updated?","acceptedAnswer":{"@type":"Answer","text":"Guides and calculator rates are reviewed and updated monthly, and every page shows its last updated date and data sources."}},
+{"@type":"Question","name":"Can I get quotes from local pros?","acceptedAnswer":{"@type":"Answer","text":"Yes. Service pages let you request free quotes from local pros for your project. Compare at least two or three quotes before you hire."}}
+]}
+</script>
+<style>
+:root{
+--charcoal:#12161C;--black:#0B0E13;--copper:#E8793A;--copper-hover:#C9622A;--glow-core:#FFB27A;
+--gold:#C9A66B;--warm:#FAF7F2;--card:#FFFFFF;--border:#E8E2D8;--zebra:#F5F1EA;
+--dark-card:#1B2028;--dark-border:#2A313C;--ink:#1A1F27;--muted:#5B6573;
+--ink-dark:#F4EFE8;--muted-dark:#A7B0BC;--ease:cubic-bezier(0.22,1,0.36,1);
+--success:#2F9E6B;--warning:#E3A21A;--error:#D64545;--info:#3B82C4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,'Segoe UI',sans-serif;font-size:16.5px;line-height:1.65;color:var(--ink);background:var(--warm)}
+h1,h2,h3{font-family:'Fraunces','Playfair Display',Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:54px;font-weight:700}h2{font-size:34px}h3{font-size:24px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.logo-mark{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 8px rgba(232,121,58,.45))}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.sec-head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:44px}
+.sec-head-row .sec-head{margin-bottom:0}
+.sec-action{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--copper);padding-bottom:6px}
+.sec-action .arr{transition:transform .25s var(--ease)}
+.sec-action:hover .arr{transform:translateX(4px)}
+.ad-slot{max-width:728px;height:100px;margin:0 auto;display:flex;align-items:center;justify-content:center;border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-size:11px;letter-spacing:.28em;text-transform:uppercase;background:rgba(255,255,255,.4)}
+.range-bar{height:6px;border-radius:999px;background:var(--zebra);margin-top:16px;position:relative;overflow:hidden}
+.range-bar i{position:absolute;top:0;bottom:0;left:25%;width:50%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--copper));box-shadow:0 0 10px rgba(232,121,58,.5)}
+.state-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.state-grid button{display:flex;align-items:center;gap:8px;font:inherit;font-size:14.5px;font-weight:500;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 15px;cursor:pointer;color:var(--ink);transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.state-grid button:hover{border-color:var(--copper);transform:translateY(-2px)}
+.state-grid svg{width:16px;height:16px;flex:none;stroke:var(--copper);fill:none;stroke-width:1.8}
+.trust-ico{width:30px;height:30px;stroke:var(--copper);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(232,121,58,.55));margin-bottom:16px}
+.guide-img svg{position:absolute;right:16px;bottom:14px;width:26px;height:26px;stroke:var(--glow-core);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(232,121,58,.8));z-index:1}
+.foot-news{display:flex;gap:8px;margin-top:18px;max-width:320px}
+.foot-news input{flex:1;min-width:0;background:var(--dark-card);border:1px solid var(--dark-border);color:var(--ink-dark);padding:11px 13px;min-height:46px}
+.foot-news button{flex:none}
+.grainy{position:relative}
+.grainy::after{content:"";position:absolute;inset:0;opacity:.035;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mega{display:none;border-top:1px solid var(--dark-border);background:rgba(11,14,19,.96);backdrop-filter:blur(14px)}
+header.mega-open .mega{display:block;animation:fadeUp .3s var(--ease)}
+header.mega-open{background:rgba(11,14,19,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(232,121,58,.55)}
+.mega-in{display:grid;grid-template-columns:2fr 1fr;gap:44px;padding:30px 24px 36px}
+.mega-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 28px}
+.mega-cats a{display:flex;justify-content:space-between;gap:12px;color:var(--muted-dark);font-size:14.5px;padding:4px 0}
+.mega-cats a:hover,.mega-top a:hover{color:var(--glow-core)}
+.mega-cats span{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--gold)}
+.mega-top a{display:block;color:var(--muted-dark);font-size:14.5px;padding:4px 0}
+.search-overlay{position:fixed;inset:0;z-index:200;background:rgba(11,14,19,.95);backdrop-filter:blur(14px);display:none}
+.search-overlay.open{display:block}
+.search-overlay .box{max-width:680px;margin:15vh auto 0;padding:0 24px}
+.search-overlay .row{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--copper);padding-bottom:14px}
+.search-overlay input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink-dark);font-family:'Fraunces',Georgia,serif;font-size:28px}
+.search-overlay input::placeholder{color:var(--muted-dark)}
+.search-overlay .hint{color:var(--muted-dark);font-size:13.5px;margin-top:14px}
+@media(max-width:980px){
+#trustGrid{grid-template-columns:repeat(2,1fr)!important}.state-grid{grid-template-columns:repeat(3,1fr)}.mega{display:none!important}}
+@media(max-width:720px){.state-grid{grid-template-columns:repeat(2,1fr)}}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.18em;color:var(--gold);font-weight:600;margin-bottom:12px}
+.num{font-variant-numeric:tabular-nums;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:10px;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease)}
+.btn-primary{background:var(--copper);color:#fff;box-shadow:0 0 0 1px rgba(232,121,58,.5),0 8px 28px rgba(232,121,58,.35)}
+.btn-primary:hover{background:var(--copper-hover);transform:translateY(-2px);box-shadow:0 0 40px rgba(232,121,58,.6)}
+.btn-ghost{background:transparent;color:var(--ink-dark);border:1px solid var(--gold)}
+.btn-ghost:hover{transform:translateY(-2px)}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.divider{height:1px;border:0;background:linear-gradient(90deg,transparent,#FFB27A,#E8793A,#FFB27A,transparent);box-shadow:0 2px 16px rgba(232,121,58,.65);margin:0;transform:scaleX(0);transform-origin:center;transition:transform 1.1s var(--ease)}
+.divider.in{transform:scaleX(1)}
+section{padding:84px 0}
+.sec-head{max-width:680px;margin-bottom:44px}
+.sec-head p{color:var(--muted);margin-top:12px}
+.dark{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 85% 0%,rgba(232,121,58,.14),transparent 60%),radial-gradient(700px 420px at 8% 100%,rgba(201,166,107,.10),transparent 60%),linear-gradient(180deg,var(--charcoal),var(--black));color:var(--ink-dark)}
+.dark::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(232,121,58,.20),transparent 65%);right:-140px;top:-220px;pointer-events:none}
+.dark::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,178,122,.12),transparent 65%);left:-120px;bottom:-180px;pointer-events:none}
+.dark .wrap{position:relative;z-index:1}
+.dark .sec-head p{color:var(--muted-dark)}
+.dark .eyebrow{color:var(--gold);text-shadow:0 0 14px rgba(201,166,107,.45)}
+.dark .card{position:relative;overflow:hidden;background:var(--dark-card);border-color:var(--dark-border);color:var(--ink-dark);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dark .card:hover{border-color:rgba(232,121,58,.65);box-shadow:0 16px 38px rgba(0,0,0,.45),0 0 26px rgba(232,121,58,.28)}
+.dark .card::before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(232,121,58,.16),transparent 65%);opacity:0;transition:opacity .35s var(--ease);pointer-events:none}
+.dark .card:hover::before{opacity:1}
+.dark .card p,.dark .meta{color:var(--muted-dark)}
+.dark .tool-ico{background:rgba(232,121,58,.12);box-shadow:inset 0 0 0 1px rgba(232,121,58,.45),0 0 18px rgba(232,121,58,.30)}
+.dark .tile{border:1px solid var(--dark-border);box-shadow:0 10px 28px rgba(0,0,0,.4);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.dark .tile:hover{border-color:rgba(232,121,58,.75);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 28px rgba(232,121,58,.38)}
+.dark .faq-item{background:var(--dark-card);border-color:var(--dark-border);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.dark .faq-item.open{border-color:rgba(232,121,58,.65);box-shadow:0 0 24px rgba(232,121,58,.25)}
+.dark .faq-q{color:var(--ink-dark)}
+.dark .faq-q .plus{text-shadow:0 0 12px rgba(232,121,58,.85)}
+.dark .faq-a p{color:var(--muted-dark)}
+.glow-band .sec-head h2{text-shadow:0 0 30px rgba(232,121,58,.22)}
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;height:72px;transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+header.scrolled{background:rgba(11,14,19,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(232,121,58,.55)}
+.head-in{display:flex;align-items:center;gap:36px;height:72px}
+.logo{font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:700;color:var(--ink-dark)}
+.logo span{color:var(--copper)}
+nav.main{display:flex;gap:28px;margin-left:auto}
+nav.main a{color:var(--ink-dark);font-size:15px;font-weight:500;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .25s var(--ease),color .25s var(--ease)}
+nav.main a:hover{color:var(--glow-core);border-color:var(--copper)}
+.head-actions{display:flex;align-items:center;gap:16px}
+.icon-btn{background:none;border:0;color:var(--ink-dark);cursor:pointer;padding:8px}
+.icon-btn svg{width:21px;height:21px;display:block}
+.burger{display:none;background:none;border:0;color:var(--ink-dark);cursor:pointer;padding:8px}
+.burger svg{width:26px;height:26px;display:block}
+.mobile-nav{display:none;background:rgba(11,14,19,.97);padding:16px 24px 24px}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;color:var(--ink-dark);padding:13px 0;border-bottom:1px solid var(--dark-border);font-weight:500}
+/* hero */
+.hero{position:relative;background:radial-gradient(1100px 600px at 78% 30%,#1B2028 0%,var(--charcoal) 45%,var(--black) 100%);color:var(--ink-dark);padding:168px 0 110px;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.035;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.watermark{position:absolute;top:90px;left:-10px;font-family:'Fraunces',Georgia,serif;font-size:230px;font-weight:700;letter-spacing:.02em;color:rgba(244,239,232,.05);line-height:1;pointer-events:none;user-select:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero .eyebrow{color:var(--gold)}
+.line-mask{display:block;overflow:hidden}
+.line-mask>span{display:block;transform:translateY(110%);animation:lineUp .9s var(--ease) forwards}
+.line-mask:nth-child(2)>span{animation-delay:80ms}
+.line-mask:nth-child(3)>span{animation-delay:160ms}
+@keyframes lineUp{to{transform:none}}
+.copper-word{color:var(--copper);background:linear-gradient(100deg,var(--copper) 40%,var(--glow-core) 50%,var(--copper) 60%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 2.4s var(--ease) .9s 1}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-60% 0}}
+.hero-sub{color:var(--muted-dark);font-size:18px;max-width:540px;margin:22px 0 34px;opacity:0;animation:fadeUp .8s var(--ease) .45s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.searchbar{display:flex;align-items:center;gap:10px;background:rgba(27,32,40,.82);backdrop-filter:blur(10px);border:1px solid var(--dark-border);border-radius:16px;padding:8px 8px 8px 20px;max-width:580px;box-shadow:0 18px 44px rgba(0,0,0,.4);opacity:0;animation:fadeUp .8s var(--ease) .6s forwards;transition:border-color .25s var(--ease)}
+.searchbar:focus-within{border-color:var(--copper);box-shadow:0 18px 44px rgba(0,0,0,.4),0 0 26px rgba(232,121,58,.35)}
+.searchbar>svg{width:20px;height:20px;flex:none;stroke:var(--copper);fill:none;stroke-width:1.8;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(232,121,58,.6))}
+.searchbar input{flex:1;border:0;outline:0;font:inherit;font-size:16px;padding:12px 4px;color:var(--ink-dark);background:transparent;min-width:0}
+.searchbar input::placeholder{color:var(--muted-dark)}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;opacity:0;animation:fadeUp .8s var(--ease) .75s forwards}
+.chip{border:1px solid var(--dark-border);color:var(--ink-dark);border-radius:999px;padding:8px 16px;font-size:14px;background:rgba(27,32,40,.6);transition:border-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease)}
+.chip:hover{border-color:var(--copper);color:var(--glow-core);transform:translateY(-2px)}
+.trust-row{margin-top:36px;color:var(--muted-dark);font-size:14.5px;opacity:0;animation:fadeUp .8s var(--ease) .9s forwards}
+.trust-row b{color:var(--ink-dark);font-variant-numeric:tabular-nums}
+.hero-obj{position:relative;display:flex;justify-content:center}
+.halo{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(232,121,58,.25),transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;animation:bloom 1.6s var(--ease) 1s forwards;pointer-events:none}
+@keyframes bloom{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.sway{transform-origin:50% -160px;animation:sway 7s ease-in-out 2.4s infinite alternate}
+@keyframes sway{from{transform:rotate(-.5deg)}to{transform:rotate(.5deg)}}
+.neon{width:min(400px,80vw);height:auto;overflow:visible;animation:flicker 1.1s linear 1.15s 1, breathe 4s ease-in-out 2.4s infinite}
+@keyframes flicker{0%,100%{opacity:1}12%{opacity:.25}24%{opacity:1}38%{opacity:.4}52%{opacity:1}66%{opacity:.6}80%{opacity:1}}
+@keyframes breathe{0%,100%{filter:drop-shadow(0 0 10px rgba(232,121,58,.75))}50%{filter:drop-shadow(0 0 18px rgba(232,121,58,1))}}
+.neon path,.neon line,.neon rect{fill:none;stroke:var(--copper);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(232,121,58,.9)) drop-shadow(0 0 22px rgba(232,121,58,.45))}
+.neon .core{stroke:var(--glow-core);stroke-width:1.4}
+.neon .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.2s var(--ease) .25s forwards}
+.neon .draw2{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1s var(--ease) .8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.neon .lit{fill:rgba(255,178,122,.9);stroke:var(--glow-core)}
+.scroll-hint{position:absolute;right:34px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted-dark)}
+.scroll-hint .tag{writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.scroll-hint .line{width:1px;height:110px;background:linear-gradient(180deg,transparent,var(--copper));position:relative;overflow:visible}
+.scroll-hint .dot{position:absolute;left:50%;top:0;width:7px;height:7px;border-radius:50%;background:var(--glow-core);transform:translateX(-50%);box-shadow:0 0 10px rgba(232,121,58,.9);animation:dotDown 2.6s var(--ease) infinite}
+@keyframes dotDown{0%{top:0;opacity:0}25%{opacity:1}100%{top:104px;opacity:0}}
+/* counters */
+.stats{background:var(--black);color:var(--ink-dark);padding:56px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center}
+.stat .big{font-family:'Fraunces',Georgia,serif;font-size:52px;font-weight:700;color:var(--glow-core);font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(232,121,58,.45)}
+.stat p{color:var(--muted-dark);margin-top:4px}
+/* cards */
+.grid{display:grid;gap:22px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px;box-shadow:0 2px 10px rgba(26,31,39,.05);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(26,31,39,.12)}
+.tool-ico{width:52px;height:52px;border-radius:50%;background:rgba(201,166,107,.16);display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:transform .3s var(--ease)}
+.card:hover .tool-ico{transform:scale(1.1)}
+.tool-ico svg{width:25px;height:25px;stroke:var(--copper);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(232,121,58,.5))}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.calc-link{display:inline-flex;gap:6px;margin-top:16px;color:var(--copper);font-weight:600;font-size:15px}
+.calc-link .arr{transition:transform .25s var(--ease)}
+.card:hover .calc-link .arr{transform:translateX(4px)}
+/* category tiles */
+.tile{position:relative;border-radius:14px;overflow:hidden;min-height:150px;display:flex;align-items:flex-end;padding:20px;color:#fff;isolation:isolate}
+.tile .bg{position:absolute;inset:0;z-index:-2;transition:transform 1.2s var(--ease)}
+.tile:hover .bg{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,14,19,.05),rgba(11,14,19,.78));transition:opacity .4s var(--ease)}
+.tile .rise{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,rgba(232,121,58,.55),transparent);z-index:-1;transition:height .6s var(--ease)}
+.tile:hover .rise{height:75%}
+.tile h3{font-size:21px}
+.tile p{font-size:13.5px;color:rgba(255,255,255,.82)}
+/* quote band */
+.quote-band{background:linear-gradient(135deg,var(--dark-card),var(--black));border:1px solid rgba(232,121,58,.5);box-shadow:0 24px 60px rgba(11,14,19,.32),0 0 44px rgba(232,121,58,.30);border-radius:22px;padding:52px;display:flex;align-items:center;gap:36px;color:var(--ink-dark);position:relative;overflow:hidden}
+.quote-band::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(232,121,58,.22),transparent 65%);right:-80px;top:-160px;pointer-events:none}
+.quote-ico{flex:none;width:74px;height:74px;border-radius:50%;border:1px solid rgba(232,121,58,.6);display:flex;align-items:center;justify-content:center;box-shadow:0 0 26px rgba(232,121,58,.4)}
+.quote-ico svg{width:34px;height:34px;stroke:var(--glow-core);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(232,121,58,.8))}
+.quote-band h2{margin-bottom:8px}
+.quote-band p{color:var(--muted-dark)}
+.pill{border-radius:999px;margin-left:auto;flex:none;position:relative;z-index:1}
+/* cost cards */
+.range{font-size:26px;color:var(--copper);margin:12px 0 4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,166,107,.5);border-radius:999px;padding:3px 11px;margin-bottom:14px}
+/* dark cards spotlight */
+.spot{position:relative;background:var(--dark-card);border:1px solid var(--dark-border);border-radius:14px;padding:28px;color:var(--ink-dark);overflow:hidden;transition:transform .3s var(--ease)}
+.spot:hover{transform:translateY(-6px)}
+.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(232,121,58,.16),transparent 65%);opacity:0;transition:opacity .35s var(--ease);pointer-events:none}
+.spot:hover::before{opacity:1}
+.spot p{color:var(--muted-dark);font-size:15px}
+.spot .btn{margin-top:18px}
+/* marquee */
+.marquee{background:var(--black);padding:26px 0;overflow:hidden;border-top:1px solid rgba(232,121,58,.35);border-bottom:1px solid rgba(232,121,58,.35)}
+.mq-track{display:flex;gap:56px;width:max-content;animation:mq 34s linear infinite}
+.mq-track span{font-family:'Fraunces',Georgia,serif;font-size:24px;color:var(--ink-dark);white-space:nowrap}
+.mq-track i{color:var(--copper);font-style:normal;text-shadow:0 0 12px rgba(232,121,58,.8)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* steps */
+.step .no{font-family:'Fraunces',Georgia,serif;font-size:56px;font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--copper);line-height:1;margin-bottom:16px;text-shadow:0 0 22px rgba(232,121,58,.25)}
+/* guides */
+.guide-img{height:150px;border-radius:10px;margin:-8px -8px 18px;position:relative;overflow:hidden}
+.guide-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(11,14,19,.45))}
+.meta{font-size:13.5px;color:var(--muted);margin-top:14px}
+/* state selector */
+.state-box{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:14px;padding:30px}
+select,input[type=email]{font:inherit;padding:13px 16px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+select:focus,input[type=email]:focus{outline:2px solid var(--copper);outline-offset:1px}
+/* trust */
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:720px){#trustGrid{grid-template-columns:1fr!important}}
+/* email */
+.email-band{background:linear-gradient(135deg,var(--charcoal),var(--black));border:1px solid rgba(232,121,58,.45);box-shadow:0 24px 60px rgba(11,14,19,.35),0 0 44px rgba(232,121,58,.28);border-radius:22px;padding:56px;color:var(--ink-dark);text-align:center;position:relative;overflow:hidden}
+.email-band p{color:var(--muted-dark);max-width:520px;margin:12px auto 28px}
+.email-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.email-form input{min-width:min(340px,86vw)}
+/* faq */
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:600;font-size:17px;padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;color:var(--ink)}
+.faq-q .plus{color:var(--copper);font-size:22px;line-height:1;transition:transform .3s var(--ease)}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
+.faq-a p{padding:0 24px 22px;color:var(--muted)}
+/* footer */
+footer{background:var(--black);color:var(--ink-dark);padding:0 0 44px}
+.foot-cta{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:56px 0 44px;border-bottom:1px solid var(--dark-border)}
+.foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:36px;padding:48px 0 36px}
+.foot-cols h4{font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--gold);margin-bottom:16px}
+.foot-cols a{display:block;color:var(--muted-dark);font-size:15px;padding:5px 0;transition:color .25s var(--ease)}
+.foot-cols a:hover{color:var(--glow-core)}
+.foot-cols p{color:var(--muted-dark);font-size:15px;max-width:300px}
+.disclaimer{border-top:1px solid var(--dark-border);padding-top:26px;color:var(--muted-dark);font-size:13.5px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.bottom-bar{display:none}
+/* result panel demo */
+.result-panel{background:var(--black);border:1px solid var(--dark-border);border-radius:16px;padding:30px;color:var(--ink-dark);text-align:center}
+.result-panel .total{font-size:46px;color:var(--copper);text-shadow:0 0 26px rgba(232,121,58,.55)}
+.result-panel.pulse{animation:panelPulse 1s var(--ease) 1}
+@keyframes panelPulse{0%{box-shadow:0 0 0 rgba(232,121,58,0)}40%{box-shadow:0 0 44px rgba(232,121,58,.55)}100%{box-shadow:0 0 0 rgba(232,121,58,0)}}
+@media(max-width:980px){
+#catGrid{grid-template-columns:repeat(3,1fr)!important}
+.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}
+.hero-grid{grid-template-columns:1fr}.scroll-hint{display:none}
+.foot-cols{grid-template-columns:1fr 1fr}
+.trust-grid{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+#catGrid{grid-template-columns:repeat(2,1fr)!important}
+h1{font-size:32px}h2{font-size:27px}section{padding:60px 0}
+header{height:60px}.head-in{height:60px;gap:14px}
+nav.main,.head-actions .btn{display:none}.burger{display:block;margin-left:auto}
+.hero{padding:118px 0 76px}.watermark{font-size:110px;top:70px}
+.g4{grid-template-columns:repeat(2,1fr);gap:14px}.g3,.g2{grid-template-columns:1fr}
+.stats-grid{grid-template-columns:1fr;gap:26px}
+.quote-band{flex-direction:column;text-align:center;padding:38px 26px}
+.pill{margin:8px auto 0}
+.email-band{padding:40px 24px}
+.bottom-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:100;background:rgba(11,14,19,.94);backdrop-filter:blur(12px);padding:10px 14px;gap:12px;border-top:1px solid rgba(232,121,58,.5)}
+.bottom-bar a{flex:1;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:600}
+.bottom-bar .bb-search{border:1px solid var(--gold);color:var(--ink-dark)}
+.bottom-bar .bb-quote{background:var(--copper);color:#fff;box-shadow:0 0 22px rgba(232,121,58,.5)}
+body{padding-bottom:72px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+.line-mask>span{transform:none}.hero-sub,.searchbar,.chips,.trust-row{opacity:1}
+.neon .draw,.neon .draw2{stroke-dashoffset:0}.halo{opacity:1}
+.reveal{opacity:1;transform:none}.mq-track{animation:none}.divider{transform:none}
+html{scroll-behavior:auto}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}.hero-sub,.searchbar,.chips,.trust-row{opacity:1}.line-mask>span{transform:none}.divider{transform:none}</style></noscript>
+</head>
+<body>
+<!-- 1 Header -->
+<header id="siteHeader" data-section="1-header">
+<div class="wrap head-in">
+<a class="logo" href="#"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1B2028"/><path d="M7 16 L16 8 L25 16 V25 H7Z" stroke="#E8793A" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="17" width="4" height="5" rx="1" fill="#FFB27A"/></svg>MyBuild<span>Nest</span></a>
+<nav class="main" aria-label="Main">
+<a href="#calculators" id="navCalc">Calculators</a><a href="#guides">Guides</a><a href="#services">Services</a><a href="#cost-guides">Cost Guides</a>
+</nav>
+<div class="head-actions">
+<button class="icon-btn" aria-label="Search" id="searchOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+<a class="btn btn-primary" href="#quote">Get a Free Quote <span class="arr">→</span></a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+<div class="mega" id="megaMenu"><div class="wrap mega-in">
+<div><p class="eyebrow">Browse by category</p><div class="mega-cats"><a href="#calculators">Roofing &amp; Exterior <span>46</span></a><a href="#calculators">Home Services &amp; General <span>41</span></a><a href="#calculators">Flooring, Tile &amp; Interior Finishes <span>35</span></a><a href="#calculators">Concrete, Gravel &amp; Masonry <span>31</span></a><a href="#calculators">Home Systems <span>22</span></a><a href="#calculators">Building Materials &amp; Measurement <span>20</span></a><a href="#calculators">Outdoor Living &amp; Garden <span>13</span></a><a href="#calculators">Kitchen &amp; Bathroom <span>12</span></a></div></div>
+<div><p class="eyebrow">Top calculators</p><div class="mega-top">
+<a href="#calculators">Gravel Calculator →</a><a href="#calculators">Stair Calculator</a><a href="#calculators">Board Foot Calculator</a><a href="#calculators">Land Survey Cost Calculator</a><a href="#calculators">Roof Pitch Calculator</a>
+</div></div>
+</div></div>
+<div class="mobile-nav" id="mobileNav">
+<a href="#calculators">Calculators</a><a href="#guides">Guides</a><a href="#services">Services</a><a href="#cost-guides">Cost Guides</a><a href="#quote">Get a Free Quote</a>
+</div>
+</header>
+
+<!-- 2 Hero -->
+<div class="hero" data-section="2-hero">
+<div class="grain"></div>
+<div class="watermark" id="watermark">BUILD</div>
+<div class="wrap hero-grid">
+<div>
+<p class="eyebrow">Home improvement cost intelligence</p>
+<h1>
+<span class="line-mask"><span>Know the Cost</span></span>
+<span class="line-mask"><span>Before You <span class="copper-word">Build</span></span></span>
+</h1>
+<p class="hero-sub">Free calculators, honest cost guides and local services for US homeowners. Price your project first, then hire with confidence.</p>
+<form class="searchbar" onsubmit="return false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+<input id="heroSearch" type="search" placeholder="Search calculators, costs, guides…" aria-label="Search calculators, costs, guides">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<div class="chips">
+<a class="chip" href="#calculators">Gravel Calculator</a>
+<a class="chip" href="#calculators">Roof Pitch Calculator</a>
+<a class="chip" href="#calculators">Paint Calculator</a>
+<a class="chip" href="#calculators">Land Survey Cost</a>
+</div>
+<p class="trust-row"><b>106</b> Free Calculators &nbsp;·&nbsp; Updated 2026 &nbsp;·&nbsp; US Pricing</p>
+</div>
+<div class="hero-obj" id="heroObj">
+<div class="halo"></div>
+<div class="sway">
+<svg class="neon" viewBox="0 0 400 430" role="img" aria-label="Glowing outline of a house with one lit window">
+<line class="draw2" x1="200" y1="-170" x2="200" y2="58"/>
+<rect class="draw2" x="186" y="40" width="28" height="18" rx="3"/>
+<path class="draw" d="M200 58 L352 188 L318 188 L318 372 L82 372 L82 188 L48 188 Z"/>
+<path class="core draw" d="M200 78 L330 190 L300 190 L300 354 L100 354 L100 190 L70 190 Z"/>
+<rect class="draw2" x="176" y="272" width="48" height="100"/>
+<rect class="lit draw2" x="118" y="222" width="42" height="42"/>
+<path class="core draw2" d="M128 252 l5-14 l6 14 l6-14 l5 14"/>
+<rect class="draw2" x="242" y="222" width="42" height="42"/>
+<path class="draw2" d="M60 372 H340"/>
+</svg>
+</div>
+</div>
+</div>
+<div class="scroll-hint"><span class="tag">Scroll · Price · Build</span><span class="line"><span class="dot"></span></span></div>
+</div>
+
+<div class="stats" data-section="2b-stats">
+<div class="wrap stats-grid">
+<div class="stat reveal"><div class="big"><span class="counter" data-target="106">0</span></div><p>Cost calculators and tools</p></div>
+<div class="stat reveal"><div class="big"><span class="counter" data-target="78">0</span></div><p>Information guides</p></div>
+<div class="stat reveal"><div class="big"><span class="counter" data-target="45">0</span></div><p>Service pages</p></div>
+</div>
+</div>
+<hr class="divider">
+
+<!-- 3 Popular calculators -->
+<section id="calculators" data-section="3-popular-calculators">
+<div class="wrap">
+<div class="sec-head-row reveal"><div class="sec-head"><p class="eyebrow">Most used this week</p><h2>Popular calculators</h2><p>Start with the tools homeowners use most. Every calculator is free and shows a low, average and high range.</p></div><a class="sec-action" href="#calculators">All 106 calculators <span class="arr">→</span></a></div>
+<div class="grid g4">
+<article class="card reveal"><div class="tool-ico"><svg viewBox="0 0 24 24"><path d="M4 20 12 5l8 15z"/><path d="M9 20l3-6 3 6"/></svg></div><h3>Gravel Calculator</h3><p>How many tons and yards of gravel your driveway or path needs.</p><a class="calc-link" href="#">Calculate <span class="arr">→</span></a></article>
+<article class="card reveal"><div class="tool-ico"><svg viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></div><h3>Stair Calculator</h3><p>Rise, run and stringer length for a safe, code-friendly staircase.</p><a class="calc-link" href="#">Calculate <span class="arr">→</span></a></article>
+<article class="card reveal"><div class="tool-ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v8M12 8v8M17 8v8"/></svg></div><h3>Board Foot Calculator</h3><p>Board feet and lumber cost from thickness, width and length.</p><a class="calc-link" href="#">Calculate <span class="arr">→</span></a></article>
+<article class="card reveal"><div class="tool-ico"><svg viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><h3>Cubic Yard Calculator</h3><p>Volume in cubic yards for soil, mulch, gravel and concrete.</p><a class="calc-link" href="#">Calculate <span class="arr">→</span></a></article>
+<article class="card reveal"><div class="tool-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 2v3M12 15v7M4 21h16M5 10H2m20 0h-3"/></svg></div><h3>Land Survey Cost Calculator</h3><p>Survey price by type and acres, with a low and high range.</p><a class="calc-link" href="#">Calculate <span class="arr">→</span></a></article>
+<article class="card reveal"><div class="tool-ico"><svg viewBox="0 0 24 24"><path d="M3 18 12 6l9 12z"/><path d="M12 6v12"/></svg></div><h3>Roof Pitch Calculator</h3><p>Pitch, angle and rafter length from rise and run.</p><a class="calc-link" href="#">Calculate <span class="arr">→</span></a></article>
+<article class="card reveal"><div class="tool-ico"><svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="5"/><path d="M6 14V9m6 5V7m6 7V9"/></svg></div><h3>Concrete Slab Calculator</h3><p>Cubic yards and bags of concrete for slabs and footings.</p><a class="calc-link" href="#">Calculate <span class="arr">→</span></a></article>
+<article class="card reveal"><div class="tool-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="6" rx="1"/><path d="M17 6h3v5h-8v3"/><rect x="10" y="14" width="4" height="7"/></svg></div><h3>Paint Calculator</h3><p>Gallons of paint for walls, ceilings and trim, by room size.</p><a class="calc-link" href="#">Calculate <span class="arr">→</span></a></article>
+</div>
+</div>
+</section>
+<div class="wrap" style="padding-bottom:8px"><div class="ad-slot" aria-label="Advertisement">Advertisement</div></div>
+
+<!-- 4 Browse by category -->
+<hr class="divider">
+<section class="dark glow-band" data-section="4-categories">
+<div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow">Browse</p><h2>Browse by category</h2><p>Calculators, guides and services grouped by the part of the home you are working on.</p></div>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)" id="catGrid">
+<a class="tile reveal" href="#" style="grid-column:span 2"><span class="bg" style="background:radial-gradient(circle at 30% 30%,#4a3423,#0B0E13 72%)"></span><span class="rise"></span><span><p style="color:var(--gold);font-variant-numeric:tabular-nums">46 pages</p><h3>Roofing &amp; Exterior</h3></span></a>
+<a class="tile reveal" href="#"><span class="bg" style="background:linear-gradient(140deg,#22303a,#12161C)"></span><span class="rise"></span><span><h3>Home Services &amp; General</h3><p>41 pages</p></span></a>
+<a class="tile reveal" href="#"><span class="bg" style="background:linear-gradient(140deg,#3a2222,#12161C)"></span><span class="rise"></span><span><h3>Flooring, Tile &amp; Interior Finishes</h3><p>35 pages</p></span></a>
+<a class="tile reveal" href="#"><span class="bg" style="background:linear-gradient(140deg,#33291a,#12161C)"></span><span class="rise"></span><span><h3>Concrete, Gravel &amp; Masonry</h3><p>31 pages</p></span></a>
+<a class="tile reveal" href="#"><span class="bg" style="background:linear-gradient(140deg,#1e2e33,#12161C)"></span><span class="rise"></span><span><h3>Home Systems</h3><p>22 pages</p></span></a>
+<a class="tile reveal" href="#"><span class="bg" style="background:linear-gradient(140deg,#1f2a3a,#12161C)"></span><span class="rise"></span><span><h3>Building Materials &amp; Measurement</h3><p>20 pages</p></span></a>
+<a class="tile reveal" href="#"><span class="bg" style="background:linear-gradient(140deg,#3a341e,#12161C)"></span><span class="rise"></span><span><h3>Outdoor Living &amp; Garden</h3><p>13 pages</p></span></a>
+<a class="tile reveal" href="#"><span class="bg" style="background:linear-gradient(140deg,#2e2233,#12161C)"></span><span class="rise"></span><span><h3>Kitchen &amp; Bathroom</h3><p>12 pages</p></span></a>
+</div>
+</div>
+</section>
+
+<!-- 5 Quote band -->
+<section id="quote" data-section="5-quote-band" style="padding-top:0">
+<div class="wrap">
+<div class="quote-band grainy reveal">
+<div class="quote-ico" aria-hidden="true"><svg viewBox="0 0 300 300" style="width:52px;height:52px;overflow:visible">
+<path d="M150 0 V70" stroke="#E8793A" stroke-width="5"/>
+<path d="M132 70 h36 v24 h-36z" stroke="#E8793A" stroke-width="7"/>
+<path d="M138 94 C 70 118, 48 168, 42 222 H 258 C 252 168, 230 118, 162 94" stroke="#E8793A" stroke-width="9"/>
+<path d="M138 94 C 70 118, 48 168, 42 222 H 258 C 252 168, 230 118, 162 94" stroke="#FFB27A" stroke-width="3"/>
+<path d="M112 222 C 112 272, 188 272, 188 222" stroke="#FFB27A" stroke-width="6"/>
+<path d="M128 234 l7 20 l9-20 l7 20" stroke="#FFB27A" stroke-width="4"/>
+</svg></div>
+<div><h2>Need a pro? Get free quotes</h2><p>Tell us about the project and compare quotes from local pros before you hire.</p></div>
+<a class="btn btn-primary pill" href="#services">Get Free Quotes <span class="arr">→</span></a>
+</div>
+</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack">
+<span>Roofing <i>✦</i></span><span>Plumbing <i>✦</i></span><span>HVAC <i>✦</i></span><span>Electrical <i>✦</i></span><span>Painting <i>✦</i></span><span>Flooring <i>✦</i></span><span>Kitchen <i>✦</i></span><span>Bathroom <i>✦</i></span>
+</div></div>
+
+<!-- 6 Cost guide highlights -->
+<section id="cost-guides" data-section="6-cost-guides">
+<div class="wrap">
+<div class="sec-head-row reveal"><div class="sec-head"><p class="eyebrow">Cost Guides</p><h2>What does it cost?</h2><p>Typical US ranges to plan a budget. Your price depends on size, materials and where you live.</p></div><a class="sec-action" href="#cost-guides">All cost guides <span class="arr">→</span></a></div>
+<div class="grid g3">
+<article class="card reveal"><span class="tag">Roofing</span><h3>Roof Replacement</h3><p class="range num">$5,800–$12,000</p><p>Typical range for a standard asphalt shingle roof.</p><div class="range-bar" aria-hidden="true"><i></i></div><a class="calc-link" href="#">Read the guide <span class="arr">→</span></a></article>
+<article class="card reveal"><span class="tag">Bathroom</span><h3>Bathroom Remodel</h3><p class="range num">Typical range</p><p>From a light refresh to a full gut remodel, priced by scope.</p><div class="range-bar" aria-hidden="true"><i></i></div><a class="calc-link" href="#">Read the guide <span class="arr">→</span></a></article>
+<article class="card reveal"><span class="tag">Outdoor</span><h3>Fence Installation</h3><p class="range num">Typical range</p><p>Wood, vinyl and chain link, priced per linear foot.</p><div class="range-bar" aria-hidden="true"><i></i></div><a class="calc-link" href="#">Read the guide <span class="arr">→</span></a></article>
+</div>
+<div class="result-panel reveal" id="resultPanel" style="margin-top:26px">
+<p style="color:var(--muted-dark);font-size:14px;letter-spacing:.14em;text-transform:uppercase">Example estimate</p>
+<p class="total num" id="resultTotal">$0</p>
+<p style="color:var(--muted-dark)">Low to high range shown on every calculator. Estimate only, not a quote.</p>
+</div>
+</div>
+</section>
+<hr class="divider">
+
+<!-- 7 Featured services -->
+<section class="dark glow-band" id="services" data-section="7-services">
+<div class="grain" style="position:relative"></div>
+<div class="wrap">
+<div class="sec-head-row reveal"><div class="sec-head"><p class="eyebrow">Services</p><h2>Featured services</h2><p>Local pros for the jobs most homeowners hire out. Compare quotes before you commit.</p></div><a class="sec-action" href="#services">All 45 services <span class="arr">→</span></a></div>
+<div class="grid g3">
+<article class="spot reveal"><h3>Roof Repair</h3><p>Leaks, missing shingles and storm damage, assessed and repaired by local roofers.</p><a class="btn btn-primary" href="#quote">Get Quotes <span class="arr">→</span></a></article>
+<article class="spot reveal"><h3>Plumbing</h3><p>Water heaters, repiping, drain and leak repair near you.</p><a class="btn btn-primary" href="#quote">Get Quotes <span class="arr">→</span></a></article>
+<article class="spot reveal"><h3>House Painting</h3><p>Interior and exterior painting with prep, paint and cleanup included in the quote.</p><a class="btn btn-primary" href="#quote">Get Quotes <span class="arr">→</span></a></article>
+</div>
+</div>
+</section>
+<!-- 8 How it works -->
+<section data-section="8-how-it-works">
+<div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow">How It Works</p><h2>From idea to hired pro</h2></div>
+<div class="grid g4">
+<article class="card step reveal"><div class="no">01</div><h3>Choose a project</h3><p>Pick the repair or renovation you are planning.</p></article>
+<article class="card step reveal"><div class="no">02</div><h3>Use a calculator</h3><p>Enter size and materials to see a cost range.</p></article>
+<article class="card step reveal"><div class="no">03</div><h3>Read the guide</h3><p>Learn what drives the price and where to save.</p></article>
+<article class="card step reveal"><div class="no">04</div><h3>Get quotes</h3><p>Compare local pros and hire with confidence.</p></article>
+</div>
+</div>
+</section>
+
+<!-- 9 Latest guides -->
+<hr class="divider">
+<section class="dark glow-band" id="guides" data-section="9-latest-guides">
+<div class="wrap">
+<div class="sec-head-row reveal"><div class="sec-head"><p class="eyebrow">Guides</p><h2>Latest guides</h2><p>Plain answers on materials, methods and mistakes to avoid.</p></div><a class="sec-action" href="#guides">All 78 guides <span class="arr">→</span></a></div>
+<div class="grid g3">
+<article class="card reveal"><div class="guide-img" style="background:linear-gradient(140deg,#4a3423,#12161C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><span class="tag">Flooring</span><h3>Hardwood vs Laminate: Which Lasts Longer?</h3><p>Wear, water resistance and cost over ten years.</p><p class="meta">Updated 2026 · 6 min read</p></article>
+<article class="card reveal"><div class="guide-img" style="background:linear-gradient(140deg,#23384a,#12161C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><span class="tag">Bathroom</span><h3>How to Spot a Hidden Leak Early</h3><p>The signs to check before water damage spreads.</p><p class="meta">Updated 2026 · 5 min read</p></article>
+<article class="card reveal"><div class="guide-img" style="background:linear-gradient(140deg,#3d2f1a,#12161C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><span class="tag">Roofing</span><h3>Shingle Grades Explained</h3><p>What the warranty years on a shingle bundle really mean.</p><p class="meta">Updated 2026 · 7 min read</p></article>
+<article class="card reveal"><div class="guide-img" style="background:linear-gradient(140deg,#2c3d24,#12161C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><span class="tag">Outdoor</span><h3>Gravel Driveway Base: How Deep?</h3><p>Base depth and compaction for a driveway that holds.</p><p class="meta">Updated 2026 · 5 min read</p></article>
+<article class="card reveal"><div class="guide-img" style="background:linear-gradient(140deg,#3a2a3d,#12161C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><span class="tag">Painting</span><h3>Primer: When You Can Skip It</h3><p>Surfaces that need primer and surfaces that do not.</p><p class="meta">Updated 2026 · 4 min read</p></article>
+<article class="card reveal"><div class="guide-img" style="background:linear-gradient(140deg,#24303d,#12161C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><span class="tag">HVAC</span><h3>Filter Sizes and Change Intervals</h3><p>Pick the right filter and know when to replace it.</p><p class="meta">Updated 2026 · 4 min read</p></article>
+</div>
+</div>
+</section>
+
+<!-- 10 State selector -->
+<section data-section="10-state-selector" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow">Local Services</p><h2>Find services in your state</h2><p>Prices and pros differ by region. Start with your state.</p></div>
+<div class="state-grid reveal"><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>California</button><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Texas</button><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Florida</button><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>New York</button><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Illinois</button><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Pennsylvania</button><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Ohio</button><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Georgia</button><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>North Carolina</button><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Michigan</button><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Washington</button><button type="button" class="state-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Arizona</button></div>
+<p id="stateMsg" style="color:var(--muted);margin-top:16px"></p>
+</div>
+</section>
+
+<!-- 11 Trust -->
+<section class="dark glow-band" data-section="11-trust">
+<div class="wrap">
+<div class="sec-head reveal"><p class="eyebrow">Trust</p><h2>How we price projects</h2><p>Every estimate shows its method, so you can check the math yourself.</p></div>
+<div class="trust-grid" style="grid-template-columns:repeat(4,1fr)" id="trustGrid">
+<article class="spot reveal"><svg class="trust-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Methodology</h3><p>Calculators use open formulas with base fees and per-unit rates you can see and adjust.</p></article>
+<article class="spot reveal"><svg class="trust-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><h3>Data sources</h3><p>Rates come from published US cost data and contractor pricing, cited on each page.</p></article>
+<article class="spot reveal"><svg class="trust-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"/></svg><h3>Updated monthly</h3><p>Guides and rates are reviewed monthly. Every page shows its last updated date.</p></article>
+<article class="spot reveal"><svg class="trust-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><h3>Editorial standards</h3><p>Ads and affiliate links are labeled, and estimates are never presented as quotes.</p></article>
+</div>
+</div>
+</section>
+<hr class="divider">
+
+<!-- 12 Email signup -->
+<section data-section="12-email-signup">
+<div class="wrap">
+<div class="email-band reveal">
+<p class="eyebrow">Free Checklist</p>
+<h2>Free home project cost checklist</h2>
+<p>One email with the checklist homeowners use to budget a project and compare quotes. No spam.</p>
+<form class="email-form" onsubmit="return false">
+<input type="email" placeholder="Your email address" aria-label="Your email address" required>
+<button class="btn btn-primary" type="submit">Send My Checklist <span class="arr">→</span></button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- 13 FAQ -->
+<hr class="divider">
+<section class="dark glow-band" data-section="13-faq">
+<div class="wrap" style="max-width:860px">
+<div class="sec-head reveal"><p class="eyebrow">FAQ</p><h2>Common questions</h2></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Are the calculators on MyBuildNest free?<span class="plus">+</span></button><div class="faq-a"><p>Yes. Every calculator on MyBuildNest is free to use, with no signup needed. Enter your project details and see a cost range right away.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">How accurate are the cost estimates?<span class="plus">+</span></button><div class="faq-a"><p>Estimates use typical US planning rates and show a low, average and high range. They are a starting point for budgeting, not a quote. Always confirm with local contractors before you commit.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Do prices change by state or city?<span class="plus">+</span></button><div class="faq-a"><p>Yes. Labor and material costs vary by region, so the same project can cost more in a large metro area than in a smaller town. Use the state selector to find local services and compare quotes.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">How often are the guides updated?<span class="plus">+</span></button><div class="faq-a"><p>Guides and calculator rates are reviewed and updated monthly, and every page shows its last updated date and data sources.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Can I get quotes from local pros?<span class="plus">+</span></button><div class="faq-a"><p>Yes. Service pages let you request free quotes from local pros for your project. Compare at least two or three quotes before you hire.</p></div></div>
+</div>
+</section>
+
+<!-- 14 Footer -->
+<footer class="grainy" data-section="14-footer">
+<div class="wrap">
+<div class="foot-cta">
+<div><h2>Know the cost before you build</h2><p style="color:var(--muted-dark);margin-top:8px">Start with a free calculator, then compare local quotes.</p></div>
+<a class="btn btn-primary" href="#calculators">Browse Calculators <span class="arr">→</span></a>
+</div>
+<div class="foot-cols">
+<div><a class="logo" href="#"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1B2028"/><path d="M7 16 L16 8 L25 16 V25 H7Z" stroke="#E8793A" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="17" width="4" height="5" rx="1" fill="#FFB27A"/></svg>MyBuild<span>Nest</span></a><p style="margin-top:14px">A contractor's toolbox: 106 calculators, 78 guides and 45 service pages for US homeowners.</p>
+<form class="foot-news" onsubmit="return false"><input type="email" placeholder="you@email.com" aria-label="Email for the free checklist"><button class="btn btn-primary" type="submit" style="min-height:46px;padding:10px 18px">Join</button></form></div>
+<div><h4>Calculators</h4><a href="#calculators">Gravel Calculator</a><a href="#calculators">Stair Calculator</a><a href="#calculators">Roof Pitch Calculator</a><a href="#calculators">Paint Calculator</a></div>
+<div><h4>Guides</h4><a href="#guides">Flooring Guides</a><a href="#guides">Roofing Guides</a><a href="#guides">Bathroom Guides</a><a href="#cost-guides">Cost Guides</a></div>
+<div><h4>Services</h4><a href="#services">Roof Repair</a><a href="#services">Plumbing</a><a href="#services">House Painting</a><a href="#quote">Get Free Quotes</a></div>
+<div><h4>Company</h4><a href="#">About and Methodology</a><a href="#">Contact</a><a href="#">Write for Us</a><a href="#">Affiliate Disclosure</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+</div>
+<hr class="divider in" style="margin-bottom:28px">
+<div class="disclaimer">
+<p>Estimates on MyBuildNest are for planning only and are not quotes. Confirm final pricing with local contractors.</p>
+<p>© 2026 MyBuildNest · mybuildnest.com</p>
+</div>
+</div>
+</footer>
+
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search">
+<div class="box"><div class="row">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8793A" stroke-width="1.8" stroke-linecap="round" style="filter:drop-shadow(0 0 6px rgba(232,121,58,.6))"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+<input id="overlaySearch" type="search" placeholder="Search calculators, costs, guides…" aria-label="Search calculators, costs, guides">
+<button class="icon-btn" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div><p class="hint">Try Gravel Calculator, Land Survey Cost or Roof Pitch. Press Esc to close.</p></div>
+</div>
+<div class="bottom-bar">
+<a class="bb-search" href="#heroSearch" onclick="document.getElementById('heroSearch').focus()">Search</a>
+<a class="bb-quote" href="#quote">Get Quote</a>
+</div>
+
+<script>
+(function(){
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* header */
+var header=document.getElementById('siteHeader');
+function onScroll(){header.classList.toggle('scrolled',window.scrollY>40);}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* burger */
+var burger=document.getElementById('burger'),mobileNav=document.getElementById('mobileNav');
+burger.addEventListener('click',function(){
+var open=mobileNav.classList.toggle('open');
+burger.setAttribute('aria-expanded',open?'true':'false');
+});
+mobileNav.addEventListener('click',function(){mobileNav.classList.remove('open');});
+/* marquee duplicate for loop */
+var mq=document.getElementById('mqTrack');mq.innerHTML+=mq.innerHTML;
+/* reveals with stagger */
+var reveals=document.querySelectorAll('.reveal');
+if(reduced||!('IntersectionObserver' in window)){
+reveals.forEach(function(el){el.classList.add('in');});
+document.querySelectorAll('.divider').forEach(function(el){el.classList.add('in');});
+}else{
+var io=new IntersectionObserver(function(entries){
+entries.forEach(function(e){
+if(e.isIntersecting){
+var sibs=Array.prototype.filter.call(e.target.parentNode.children,function(c){return c.classList&&c.classList.contains('reveal');});
+var idx=sibs.indexOf(e.target);
+e.target.style.transitionDelay=(Math.min(idx,7)*80)+'ms';
+e.target.classList.add('in');io.unobserve(e.target);
+}
+});
+},{threshold:.12});
+reveals.forEach(function(el){io.observe(el);});
+var dio=new IntersectionObserver(function(entries){
+entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');dio.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.divider').forEach(function(el){dio.observe(el);});
+}
+/* counters + result total */
+function countUp(el,target,prefix){
+if(reduced){el.textContent=prefix+target.toLocaleString('en-US');return;}
+var start=null,dur=1400;
+function step(ts){
+if(!start)start=ts;
+var p=Math.min((ts-start)/dur,1);
+var eased=1-Math.pow(1-p,3);
+el.textContent=prefix+Math.round(target*eased).toLocaleString('en-US');
+if(p<1)requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+}
+var counters=document.querySelectorAll('.counter');
+var cio=new IntersectionObserver(function(entries){
+entries.forEach(function(e){
+if(e.isIntersecting){countUp(e.target,parseInt(e.target.getAttribute('data-target'),10),'');cio.unobserve(e.target);}
+});
+},{threshold:.4});
+counters.forEach(function(el){cio.observe(el);});
+var panel=document.getElementById('resultPanel'),total=document.getElementById('resultTotal');
+var pio=new IntersectionObserver(function(entries){
+entries.forEach(function(e){
+if(e.isIntersecting){countUp(total,8900,'$');panel.classList.add('pulse');pio.unobserve(panel);}
+});
+},{threshold:.4});
+pio.observe(panel);
+/* cursor spotlight on dark cards */
+if(!reduced&&window.matchMedia('(pointer:fine)').matches){
+document.querySelectorAll('.spot,.dark .card').forEach(function(card){
+card.addEventListener('pointermove',function(ev){
+var r=card.getBoundingClientRect();
+card.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100)+'%');
+card.style.setProperty('--my',((ev.clientY-r.top)/r.height*100)+'%');
+});
+});
+/* hero parallax */
+var obj=document.getElementById('heroObj'),wm=document.getElementById('watermark');
+window.addEventListener('scroll',function(){
+var y=window.scrollY;
+if(y<900){obj.style.transform='translateY('+(y*.08)+'px)';wm.style.transform='translateY('+(y*.16)+'px)';}
+},{passive:true});
+}
+/* faq */
+document.querySelectorAll('.faq-item').forEach(function(item){
+var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+q.addEventListener('click',function(){
+var open=item.classList.toggle('open');
+q.setAttribute('aria-expanded',open?'true':'false');
+a.style.maxHeight=open?a.scrollHeight+'px':'0px';
+});
+});
+/* state grid */
+document.querySelectorAll('.state-btn').forEach(function(b){
+b.addEventListener('click',function(){
+document.getElementById('stateMsg').textContent='Showing services in '+b.textContent.trim()+'.';
+});
+});
+/* mega menu (desktop hover) */
+var navCalc=document.getElementById('navCalc');
+if(window.matchMedia('(pointer:fine)').matches){
+navCalc.addEventListener('mouseenter',function(){header.classList.add('mega-open');});
+header.addEventListener('mouseleave',function(){header.classList.remove('mega-open');});
+document.querySelectorAll('nav.main a').forEach(function(a){
+if(a!==navCalc)a.addEventListener('mouseenter',function(){header.classList.remove('mega-open');});
+});
+}
+/* search overlay */
+var overlay=document.getElementById('searchOverlay');
+function openSearch(){overlay.classList.add('open');document.getElementById('overlaySearch').focus();}
+function closeSearch(){overlay.classList.remove('open');}
+document.getElementById('searchOpen').addEventListener('click',openSearch);
+document.getElementById('searchClose').addEventListener('click',closeSearch);
+overlay.addEventListener('click',function(e){if(e.target===overlay)closeSearch();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();});
+/* hero cursor spotlight */
+if(!reduced&&window.matchMedia('(pointer:fine)').matches){
+var hero=document.querySelector('.hero');
+hero.addEventListener('pointermove',function(ev){
+var r=hero.getBoundingClientRect();
+hero.style.background='radial-gradient(600px circle at '+(ev.clientX-r.left)+'px '+(ev.clientY-r.top)+'px, rgba(232,121,58,.07), transparent 60%), radial-gradient(1100px 600px at 78% 30%, #1B2028 0%, #12161C 45%, #0B0E13 100%)';
+});
+}
+})();
+</script>
+</body>
+</html>
